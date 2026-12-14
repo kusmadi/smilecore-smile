@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+use SmileCore\Database\Migration\Migration;
+use SmileCore\Database\Schema\Blueprint;
+use SmileCore\Database\Schema\Schema;
+
+return new class extends Migration {
+    public function up(Schema $schema): void
+    {
+        $schema->create('{{TABLE}}', function (Blueprint $table): void {
+{{MIGRATION_BODY}}
+{{TIMESTAMPS}}
+        });
+    }
+
+    public function down(Schema $schema): void
+    {
+        $schema->dropIfExists('{{TABLE}}');
+    }
+};

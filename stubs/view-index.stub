@@ -1,0 +1,66 @@
+<?php $this->layout('layouts.app'); ?>
+
+<?php $this->start('title'); ?>{{LABEL_PLURAL}}<?php $this->stop(); ?>
+
+<h1>{{LABEL_PLURAL}}</h1>
+
+<p><a class="button" href="<?= $this->e($this->route('{{ROUTE_NAME}}.create')) ?>">Tambah {{LABEL}}</a></p>
+
+<form class="card" method="get" action="<?= $this->e($this->route('{{ROUTE_NAME}}.index')) ?>">
+    <label>Cari
+        <input type="search" name="q" value="<?= $this->e($search) ?>" placeholder="Cari {{SEARCH_LABEL}}">
+    </label>
+{{FILTER_INPUTS}}
+    <input type="hidden" name="sort" value="<?= $this->e((string) ($filters['sort'] ?? '{{DEFAULT_SORT}}')) ?>">
+    <input type="hidden" name="dir" value="<?= $this->e((string) ($filters['dir'] ?? 'desc')) ?>">
+    <button type="submit">Terapkan</button>
+</form>
+
+<?php if ($page->items() === []): ?>
+    <div class="card">
+        <p class="meta">Belum ada data. Tambahkan {{LABEL}} pertama.</p>
+    </div>
+<?php else: ?>
+    <div class="card">
+        <p class="meta">
+            Menampilkan <?= $this->e($page->from()) ?>–<?= $this->e($page->to()) ?>
+            dari <?= $this->e($page->total()) ?> baris.
+        </p>
+
+        <table>
+            <thead>
+            <tr>
+                {{COLUMN_HEADERS}}
+                <th>Aksi</th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($page->items() as $item): $row = $item->toArray(); ?>
+                <tr>
+{{ROW_CELLS}}
+                    <td>
+                        <a href="<?= $this->e($this->route('{{ROUTE_NAME}}.show', ['id' => $row['id']])) ?>">Lihat</a>
+                        <a href="<?= $this->e($this->route('{{ROUTE_NAME}}.edit', ['id' => $row['id']])) ?>">Ubah</a>
+                        <form class="inline" method="post" action="<?= $this->e($this->route('{{ROUTE_NAME}}.destroy', ['id' => $row['id']])) ?>">
+                            <?= $this->raw($csrfField) ?>
+                            <button class="link-button" type="submit">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+
+        <?php if ($page->hasPages()): $query = $filters; unset($query['page']); ?>
+            <nav class="pagination">
+                <?php if ($page->hasPrevious()): ?>
+                    <a href="?<?= $this->e(http_build_query($query + ['page' => $page->previousPage()])) ?>">Sebelumnya</a>
+                <?php endif; ?>
+                <span>Halaman <?= $this->e($page->currentPage()) ?> dari <?= $this->e($page->lastPage()) ?></span>
+                <?php if ($page->hasNext()): ?>
+                    <a href="?<?= $this->e(http_build_query($query + ['page' => $page->nextPage()])) ?>">Berikutnya</a>
+                <?php endif; ?>
+            </nav>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

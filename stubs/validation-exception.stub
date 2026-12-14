@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Exceptions;
+
+use RuntimeException;
+
+/**
+ * Kesalahan validasi input. Controller menangkapnya dan menampilkan ulang form (422).
+ */
+final class ValidationException extends RuntimeException
+{
+    /**
+     * @param array<string, string> $errors
+     */
+    public function __construct(public readonly array $errors)
+    {
+        parent::__construct('Validasi gagal.');
+    }
+}

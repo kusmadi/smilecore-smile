@@ -1,0 +1,15 @@
+<?php if ($errors !== []): ?>
+    <div class="card">
+        <ul class="errors">
+            <?php foreach ($errors as $message): ?>
+                <li><?= $this->e($message) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
+<?php endif; ?>
+
+<form class="card" method="post" action="<?= $this->e($action) ?>">
+    <?= $this->raw($csrfField) ?>
+{{FORM_FIELDS}}
+    <button type="submit"><?= $this->e($submitLabel) ?></button>
+</form>

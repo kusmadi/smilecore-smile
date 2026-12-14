@@ -1,0 +1,21 @@
+{
+    "name": "smilecore/smile",
+    "description": "SmileCore Bake code generator: model, CRUD, API, relation, and database introspection.",
+    "type": "library",
+    "license": "MIT",
+    "version": "1.0.0-rc",
+    "require": {
+        "php": ">=8.4.1",
+        "smilecore/framework": "1.0.0-rc"
+    },
+    "autoload": {
+        "psr-4": {
+            "SmileCore\\Smile\\": "src/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        }
+    }
+}

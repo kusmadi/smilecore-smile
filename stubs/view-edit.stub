@@ -1,0 +1,15 @@
+<?php $this->layout('layouts.app'); ?>
+
+<?php $this->start('title'); ?>Ubah {{LABEL}}<?php $this->stop(); ?>
+
+<h1>Ubah {{LABEL}}</h1>
+
+<?= $this->raw($this->component('{{VIEW}}._form', [
+    'row' => $row,
+    'errors' => $errors ?? [],
+    'action' => $action,
+    'csrfField' => $csrfField,
+    'submitLabel' => $submitLabel ?? 'Perbarui',
+])) ?>
+
+<p><a href="<?= $this->e($this->route('{{ROUTE_NAME}}.index')) ?>">Kembali ke daftar</a></p>

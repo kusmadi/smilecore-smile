@@ -1,0 +1,126 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Api\V1;
+
+use App\Exceptions\ValidationException;
+use App\Services\{{MODEL}}Service;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use SmileCore\Http\Response;
+
+/**
+ * JSON API hasil `smile bake` (blueprint §8.4). Semua aturan tetap di service.
+ */
+final class {{MODEL}}Controller
+{
+    public function __construct(private readonly {{MODEL}}Service $service)
+    {
+    }
+
+    public function index(ServerRequestInterface $request): ResponseInterface
+    {
+        $filters = $request->getQueryParams();
+        $page = $this->service->paginate($filters, max(1, (int) ($filters['page'] ?? 1)));
+
+        return Response::json([
+            'data' => {{MODEL}}Resource::collection(array_map(
+                static fn ($item): array => $item->toArray(),
+                $page->items(),
+            )),
+            'meta' => [
+                'current_page' => $page->currentPage(),
+                'last_page' => $page->lastPage(),
+                'per_page' => $page->perPage(),
+                'total' => $page->total(),
+            ],
+        ]);
+    }
+
+    public function show(string $id): ResponseInterface
+    {
+        return Response::json([
+            'data' => {{MODEL}}Resource::make($this->service->find((int) $id)->toArray()),
+        ]);
+    }
+
+    public function store(ServerRequestInterface $request): ResponseInterface
+    {
+        try {
+            $model = $this->service->create($this->body($request));
+        } catch (ValidationException $exception) {
+            return Response::json([
+                'message' => 'Validasi gagal.',
+                'errors' => $this->errors($exception),
+            ], 422);
+        }
+
+        return Response::json(['data' => {{MODEL}}Resource::make($model->toArray())], 201);
+    }
+
+    public function update(string $id, ServerRequestInterface $request): ResponseInterface
+    {
+        $model = $this->service->find((int) $id);
+
+        try {
+            $this->service->update($model, $this->body($request));
+        } catch (ValidationException $exception) {
+            return Response::json([
+                'message' => 'Validasi gagal.',
+                'errors' => $this->errors($exception),
+            ], 422);
+        }
+
+        return Response::json(['data' => {{MODEL}}Resource::make($model->toArray())]);
+    }
+
+    public function destroy(string $id): ResponseInterface
+    {
+        $this->service->delete($this->service->find((int) $id));
+
+        return Response::noContent();
+    }
+
+    /**
+     * Envelope API memakai daftar pesan per kolom, sesuai kontrak `/api/*`.
+     *
+     * @return array<string, list<string>>
+     */
+    private function errors(ValidationException $exception): array
+    {
+        $errors = [];
+
+        foreach ($exception->errors as $field => $messages) {
+            $errors[$field] = is_array($messages)
+                ? array_values(array_map('strval', $messages))
+                : [(string) $messages];
+        }
+
+        return $errors;
+    }
+
+    /**
+     * Menerima form-encoded maupun JSON body.
+     *
+     * @return array<string, mixed>
+     */
+    private function body(ServerRequestInterface $request): array
+    {
+        $body = $request->getParsedBody();
+
+        // JSON request: $_POST kosong, jadi parsed body berupa array kosong dan
+        // payload sebenarnya ada di body mentah.
+        if (is_array($body) && $body !== []) {
+            return $body;
+        }
+
+        $decoded = json_decode((string) $request->getBody(), true);
+
+        if (is_array($decoded)) {
+            return $decoded;
+        }
+
+        return is_array($body) ? $body : [];
+    }
+}

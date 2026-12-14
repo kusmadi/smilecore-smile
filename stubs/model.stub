@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use SmileCore\Database\Orm\Model;
+
+/**
+ * Model hasil `smile bake`.
+ *
+ * Tabel: `{{TABLE}}`. Field dan cast mengikuti database/schema/{{TABLE}}.php.
+ */
+final class {{MODEL}} extends Model
+{
+    protected string $table = '{{TABLE}}';
+
+    /**
+     * Kolom yang boleh diisi lewat mass assignment.
+     *
+     * @var list<string>
+     */
+    protected array $fillable = {{FILLABLE}};
+
+    /**
+     * @var array<string, string>
+     */
+    protected array $casts = {{CASTS}};
+}

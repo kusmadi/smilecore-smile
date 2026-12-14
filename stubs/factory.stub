@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Database\Factories;
+
+use SmileCore\Database\Factory\Factory;
+
+final class {{MODEL}}Factory extends Factory
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function definition(): array
+    {
+        return [
+{{FACTORY_FIELDS}}
+        ];
+    }
+}
