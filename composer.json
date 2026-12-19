@@ -1,9 +1,26 @@
 {
     "name": "smilecore/smile",
-    "description": "SmileCore Bake code generator: model, CRUD, API, relation, and database introspection.",
+    "description": "SmileCore code generator: models, migrations, CRUD, REST APIs, relations, and database introspection.",
     "type": "library",
     "license": "MIT",
     "version": "1.0.0-rc",
+    "homepage": "https://github.com/kusmadi/SmileCore",
+    "support": {
+        "issues": "https://github.com/kusmadi/SmileCore/issues",
+        "source": "https://github.com/kusmadi/SmileCore"
+    },
+    "keywords": [
+        "php",
+        "code-generator",
+        "crud",
+        "rest-api",
+        "scaffolding"
+    ],
+    "authors": [
+        {
+            "name": "SmileCodes Teknologi Indonesia"
+        }
+    ],
     "require": {
         "php": ">=8.4.1",
         "smilecore/framework": "1.0.0-rc"
