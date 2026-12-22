@@ -3,7 +3,7 @@
     "description": "SmileCore code generator: models, migrations, CRUD, REST APIs, relations, and database introspection.",
     "type": "library",
     "license": "MIT",
-    "version": "1.0.0-rc",
+    "version": "1.0.0-rc2",
     "homepage": "https://github.com/kusmadi/SmileCore",
     "support": {
         "issues": "https://github.com/kusmadi/SmileCore/issues",
@@ -23,7 +23,7 @@
     ],
     "require": {
         "php": ">=8.4.1",
-        "smilecore/framework": "1.0.0-rc"
+        "smilecore/framework": "1.0.0-rc2"
     },
     "autoload": {
         "psr-4": {
